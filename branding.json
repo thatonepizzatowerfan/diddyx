@@ -1,10 +1,10 @@
 {
   "zones": [
     {
-      "name": "DiddyTwitter",
+      "name": "DiddyX",
       "emojiId": "1554261513970385007",
       "default": true,
-      "domains": ["diddytwitter.com", "diddytwt.com"],
+      "domains": ["diddyx.com", "diddyx.mrpup167.workers.dev"],
       "provider": "twitter",
       "favicon": "https://abs.twimg.com/favicons/twitter.2.ico",
       "redirect": "https://github.com/thatonepizzatowerfan/diddyx",
@@ -14,9 +14,9 @@
       }
     },
     {
-      "name": "FixupX",
+      "name": "DiddyX",
       "emojiId": "1554261675522134076",
-      "domains": ["diddyx.com"],
+      "domains": ["diddyx.com", "diddyx.mrpup167.workers.dev"],
       "provider": "twitter",
       "favicon": "https://abs.twimg.com/favicons/twitter.3.ico",
       "redirect": "https://github.com/thatonepizzatowerfan/diddyx",
