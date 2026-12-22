@@ -1,5 +1,5 @@
-name = "fixtweet"
-account_id = "[CLOUDFLARE_ACCOUNT_ID]"
+name = "diddyx"
+account_id = "8bc4e1812876fac7b3246fabb4f522de"
 main = "./dist/worker.js"
 compatibility_date = "2026-04-11"
 send_metrics = false
