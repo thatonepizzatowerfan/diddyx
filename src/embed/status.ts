@@ -161,7 +161,7 @@ export const handleStatus = async (
     !flags.api &&
     !flags.noActivity
   ) {
-    useActivity = true;
+    useActivity = false;
   }
 
   /* Component embeds replace the activity embed. When every post gets one, we know that before
@@ -453,7 +453,7 @@ export const handleStatus = async (
     status.url || `${Constants.INSTAGRAM_ROOT}/p/${encodeURIComponent(status.id)}/`;
 
   let componentEmbed: string | null = null;
-  if (shouldUseComponentEmbed && !keepsClassicPlayerEmbed(status as APIStatus)) {
+  if (shouldUseComponentEmbed) {
     const publicStatusUrls: Partial<Record<DataProvider, string>> = {
       [DataProvider.Twitter]: twitterPublicStatusUrl,
       [DataProvider.Bluesky]: bskyPublicStatusUrl,
