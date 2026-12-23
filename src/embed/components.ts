@@ -155,14 +155,13 @@ const statusMediaItem = (
   provider: DataProvider
 ): MediaGalleryItem | null => {
   let url = media.url;
-  if (media.type === 'gif' && url.includes('pbs.twimg.com/tweet_video_thumb/')) {
+  if (media.type === 'gif' && url.includes('https://twimg.com')) {
     url = url
-      .replace('https://pbs.twimg.com/tweet_video_thumb/', 'https://twimg.com')
+      .replace('https://twimg.com', 'https://twimg.com')
       .replace(/\.(jpg|jpeg|png|webp)(\?.*)?$/i, '.mp4');
   }
   return isUsableMediaUrl(url) ? galleryItem(url, (media as APIPhoto).altText) : null;
 };
-
 
 const statusMediaItems = (
   c: Context,
