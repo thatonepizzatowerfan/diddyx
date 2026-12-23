@@ -148,7 +148,7 @@ export const handleStatus = async (
     !flags?.direct &&
     flags.instantViewUnrollThreads
   ) {
-    fetchWithThreads = true;
+    fetchWithThreads = true;;
   }
 
   let thread: SocialThread;
@@ -164,7 +164,7 @@ export const handleStatus = async (
     !flags.api &&
     !flags.noActivity
   ) {
-    useActivity = true;
+    useActivity = false;
   }
 
   /* Component embeds replace the activity embed. When every post gets one, we know that before

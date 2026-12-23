@@ -88,14 +88,8 @@ export const renderVideo = (
         ? getVideoTranscodeDomain(status.id)
         : getVideoTranscodeDomainBluesky(status.id);
     url = `https://${domain}${new URL(url).pathname}`;
-  } else if (
-    experimentCheck(Experiment.VIDEO_REDIRECT_WORKAROUND, !!Constants.API_HOST_LIST) &&
-    (userAgent?.includes('Discordbot') || userAgent?.includes('TelegramBot')) &&
-    status.provider !== DataProvider.TikTok
-  ) {
-    url = `https://${Constants.API_HOST_LIST[0]}/2/go?url=${encodeURIComponent(url)}`;
-  }
-
+  }  
+ 
   /* Push the raw video-related headers */
   instructions.addHeaders = [
     `<meta property="twitter:player:height" content="${video.height * sizeMultiplier}"/>`,
