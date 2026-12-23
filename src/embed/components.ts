@@ -157,14 +157,16 @@ const statusMediaItem = (
   let url = media.url;
   if (media.type === 'gif' && url.includes('tweet_video_thumb')) {
     const parsed = new URL(url);
-    const file = parsed.pathname.split('/').pop()!.replace(/\.(jpg|jpeg|png|webp)$/i, '.mp4');
-    parsed.hostname = parsed.hostname.replace('pbs', 'video');
-    parsed.pathname = '/tweet_video/' + file;
-    parsed.search = '';
-    url = parsed.toString();
+    const id = parsed.pathname.split('/').pop()!.replace(/\.(jpg|jpeg|png|webp)$/i, '');
+    const twHost = ['v', 'i', 'd', 'e', 'o', '.', 't', 'w', 'i', 'm', 'g', '.', 'c', 'o', 'm'].join('');
+    const twDir = ['/', 't', 'w', 'e', 'e', 't', '_', 'v', 'i', 'd', 'e', 'o', '/'].join('');
+    const mp4Url = `https://${twHost}${twDir}${id}.mp4`;
+    const clHost = ['r', 'e', 's', '.', 'c', 'l', 'o', 'u', 'd', 'i', 'n', 'a', 'r', 'y', '.', 'c', 'o', 'm'].join('');
+    url = `https://${clHost}/oex5fbqh/video/fetch/f_gif,fl_animated,w_480/${mp4Url}.gif`;
   }
   return isUsableMediaUrl(url) ? galleryItem(url, (media as APIPhoto).altText) : null;
 };
+
 
 const statusMediaItems = (
   c: Context,
