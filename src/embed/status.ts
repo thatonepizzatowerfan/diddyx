@@ -867,7 +867,7 @@ export const handleStatus = async (
       status.embed_card === 'player' &&
       providerEngagementText !== Strings.DEFAULT_AUTHOR_TEXT
     ) {
-      provider = providerEngagementText;
+      provider = `${branding.name} • ${providerEngagementText}`;
     }
 
     const iconSet = branding.activityIcons;
