@@ -154,7 +154,13 @@ const statusMediaItem = (
   media: APIPhoto | APIVideo,
   provider: DataProvider
 ): MediaGalleryItem | null => {
-  const url = media.url;
+  let url = media.url;
+  if (media.type === 'gif' && media.format !== 'image/gif') {
+    const transcodeUrl = (media as APIPhoto).transcode_url;
+    if (transcodeUrl && shouldTranscodeGif(c)) {
+      url = transcodeUrl;
+    }
+  }
   return isUsableMediaUrl(url) ? galleryItem(url, (media as APIPhoto).altText) : null;
 };
 
