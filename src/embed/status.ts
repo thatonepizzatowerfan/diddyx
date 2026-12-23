@@ -164,7 +164,7 @@ export const handleStatus = async (
     !flags.api &&
     !flags.noActivity
   ) {
-    useActivity = false;
+    useActivity = true;
   }
 
   /* Component embeds replace the activity embed. When every post gets one, we know that before
