@@ -2,7 +2,7 @@
   "zones": [
     {
       "name": "DiddyX",
-      "emojiId": "1554261513970385007",
+      "emojiId": "1585317860090060851",
       "default": true,
       "domains": ["diddyx.mrpup167.workers.dev"],
       "provider": "twitter",
@@ -15,7 +15,7 @@
     },
     {
       "name": "DiddyX",
-      "emojiId": "1554261675522134076",
+      "emojiId": "1585317860090060851",
       "domains": ["diddyx.mrpup167.workers.dev"],
       "provider": "twitter",
       "favicon": "https://abs.twimg.com/favicons/twitter.3.ico",
