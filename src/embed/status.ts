@@ -862,7 +862,7 @@ if (shouldUseComponentEmbed && !isGifPost) {
 
     if (mediaType === 'gif') {
       provider = i18next.t('gifIndicator', { brandingName: branding.name });
-    } else if (
+        } else if (
       status.embed_card === 'player' &&
       providerEngagementText !== Strings.DEFAULT_AUTHOR_TEXT
     ) {
