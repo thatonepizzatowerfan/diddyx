@@ -41,11 +41,11 @@ export const Constants = {
   RELEASE_NAME: process.env.RELEASE_NAME || 'local',
   /* Upstream API data cache. On unless explicitly set to "false". */
   API_CACHE_ENABLED: (process.env.API_CACHE_ENABLED ?? '').trim().toLowerCase() !== 'false',
-   GIF_TRANSCODE_DOMAIN_LIST: (process.env.GIF_TRANSCODE_DOMAIN_LIST ?? '')
+  GIF_TRANSCODE_DOMAIN_LIST: (process.env.GIF_TRANSCODE_DOMAIN_LIST || 'https://fxtwitter.com')
     .split(',')
     .map(s => s.trim())
     .filter(Boolean),
-  VIDEO_TRANSCODE_DOMAIN_LIST: (process.env.VIDEO_TRANSCODE_DOMAIN_LIST ?? '')
+  VIDEO_TRANSCODE_DOMAIN_LIST: (process.env.VIDEO_TRANSCODE_DOMAIN_LIST || 'https://fxtwitter.com')
     .split(',')
     .map(s => s.trim())
     .filter(Boolean),
