@@ -155,11 +155,13 @@ const statusMediaItem = (
   provider: DataProvider
 ): MediaGalleryItem | null => {
   let url = media.url;
-  if (media.type === 'gif') {
-    url = url.replace(
-      /^https:\/\/pbs\.twimg\.com\/tweet_video_thumb\/([^.?]+).*$/,
-      'https://twimg.com'
-    );
+  if (media.type === 'gif' && url.includes('tweet_video_thumb')) {
+    const parsed = new URL(url);
+    const file = parsed.pathname.split('/').pop()!.replace(/\.(jpg|jpeg|png|webp)$/i, '.mp4');
+    parsed.hostname = parsed.hostname.replace('pbs', 'video');
+    parsed.pathname = '/tweet_video/' + file;
+    parsed.search = '';
+    url = parsed.toString();
   }
   return isUsableMediaUrl(url) ? galleryItem(url, (media as APIPhoto).altText) : null;
 };
