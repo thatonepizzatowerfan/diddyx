@@ -124,6 +124,6 @@ export const Constants = {
     'content-type': 'application/json'
   },
   POLL_TWEET_CACHE: 'max-age=60',
-  DEFAULT_COLOR: '#10A3FF',
+  DEFAULT_COLOR: '#7A5901',
   FRIENDLY_USER_AGENT: `Mozilla/5.0 FxEmbedBot/2.0 (like Twitterbot; +https://fxembed.com/crawler)`
 };
