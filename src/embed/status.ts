@@ -615,10 +615,11 @@ if (shouldUseComponentEmbed && !isGifPost) {
           /* This status has a video to render. */
           break;
       }
-    } else if (media?.videos) {
+    } else if (media?.videos || media?.all?.some(m => m.type === 'gif')) {
+      const videoOrGif = (media.videos?.[0] ?? media.all?.find(m => m.type === 'gif')) as APIVideo;
       const instructions = renderVideo(
         { context: c, status: status as APIStatus, userAgent: userAgent, text: newText },
-        media.videos[0]
+        videoOrGif
       );
       headers.push(...instructions.addHeaders);
       if (instructions.authorText) {
@@ -627,6 +628,8 @@ if (shouldUseComponentEmbed && !isGifPost) {
       if (instructions.siteName) {
         siteName = instructions.siteName;
       }
+      status.embed_card = 'player';
+
     } else if (media?.mosaic) {
       if (userAgent.match(Constants.NATIVE_MULTI_IMAGE_UA_REGEX) && !flags.forceMosaic) {
         const photos = media?.photos || [];
