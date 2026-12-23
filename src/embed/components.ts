@@ -99,7 +99,7 @@ const POLL_BAR_LENGTH = 24;
  */
 export const getShouldUseComponentEmbed = (userAgent: string, flags: InputFlags): boolean => {
   if (
-    !experimentCheck(Experiment.COMPONENT_EMBED, userAgent.includes('Discordbot')) ||
+    !userAgent.includes('Discordbot') ||
     flags.direct ||
     flags.gallery ||
     flags.api ||
@@ -149,6 +149,7 @@ const gallery = (items: MediaGalleryItem[]): MediaGalleryComponent | null =>
     : null;
 
 /** Same media URL handling as the activity embed (GIF transcodes, video redirect workaround) */
+
 const statusMediaItem = (
   c: Context,
   media: APIPhoto | APIVideo,
@@ -160,13 +161,6 @@ const statusMediaItem = (
     if (transcodeUrl && shouldTranscodeGif(c)) {
       url = transcodeUrl;
     }
-  } else if (
-    media.type === 'video' &&
-    provider !== DataProvider.TikTok &&
-    provider !== DataProvider.Instagram &&
-    experimentCheck(Experiment.VIDEO_REDIRECT_WORKAROUND, !!Constants.API_HOST_LIST)
-  ) {
-    url = `https://${Constants.API_HOST_LIST[0]}/2/go?url=${encodeURIComponent(url)}`;
   }
   return isUsableMediaUrl(url) ? galleryItem(url, (media as APIPhoto).altText) : null;
 };
