@@ -453,7 +453,8 @@ export const handleStatus = async (
     status.url || `${Constants.INSTAGRAM_ROOT}/p/${encodeURIComponent(status.id)}/`;
 
   let componentEmbed: string | null = null;
-  if (shouldUseComponentEmbed) {
+const isGifPost = status.media?.videos?.[0]?.type === 'gif';
+if (shouldUseComponentEmbed && !isGifPost) {
     const publicStatusUrls: Partial<Record<DataProvider, string>> = {
       [DataProvider.Twitter]: twitterPublicStatusUrl,
       [DataProvider.Bluesky]: bskyPublicStatusUrl,
