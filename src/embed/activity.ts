@@ -63,27 +63,6 @@ const convertArticleMediaToAttachment = (
       sizeMultiplier = 2;
     }
 
-    if (experimentCheck(Experiment.VIDEO_REDIRECT_WORKAROUND, !!Constants.API_HOST_LIST)) {
-      const redirectedUrl = `https://${Constants.API_HOST_LIST[0]}/2/go?url=${encodeURIComponent(videoUrl)}`;
-      return {
-        id: media.media_id,
-        type: 'video',
-        url: redirectedUrl,
-        preview_url: video.media_url_https,
-        remote_url: null,
-        preview_remote_url: null,
-        text_url: null,
-        description: video.ext_alt_text ?? undefined,
-        meta: {
-          original: {
-            width: width * sizeMultiplier,
-            height: height * sizeMultiplier,
-            size: `${width * sizeMultiplier}x${height * sizeMultiplier}`,
-            aspect: width / height
-          }
-        }
-      } as ActivityMediaAttachment;
-    }
 
     return {
       id: media.media_id,
@@ -616,14 +595,7 @@ export const handleActivity = async (
               if (video.width < 400 || video.height < 400) {
                 sizeMultiplier = 2;
               }
-              // Apply video redirect workaround, but NOT for TikTok/Instagram (CDN URLs work directly)
-              if (
-                experimentCheck(Experiment.VIDEO_REDIRECT_WORKAROUND, !!Constants.API_HOST_LIST) &&
-                thread.status?.provider !== DataProvider.TikTok &&
-                thread.status?.provider !== DataProvider.Instagram
-              ) {
-                video.url = `https://${Constants.API_HOST_LIST[0]}/2/go?url=${encodeURIComponent(video.url)}`;
-              }
+           
               return {
                 id: '114163769487684704',
                 type: 'video',
