@@ -170,9 +170,7 @@ export const handleStatus = async (
   /* Component embeds replace the activity embed. When every post gets one, we know that before
      fetching; otherwise it depends on the post, so fetch with the translation in case it's needed. */
   const shouldUseComponentEmbed = getShouldUseComponentEmbed(userAgent || '', flags);
-  if (shouldUseComponentEmbed) {
-    useActivity = false;
-  }
+
   /* The activity embed requests the translation itself, so only fetch it here when it's needed */
   const fetchLanguage =
     !shouldUseComponentEmbed && (useActivity || (!flags.noActivity && isDiscord))
