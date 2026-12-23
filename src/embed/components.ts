@@ -531,7 +531,7 @@ export const buildComponentEmbed = ({
   return {
     component: {
       type: ComponentType.Container,
-      accent_color: parseColor(branding.color),
+      accent_color: 0x7A5901,
       components
     }
   };
